@@ -1,0 +1,223 @@
+/* Used by index.html and pictures.html only.
+   imageedits.html keeps using style.css, which is unchanged. */
+
+@font-face { font-family: 'Cardo'; src: url(fonts/Cardo-Regular.woff) format("woff"); font-display: swap; }
+@font-face { font-family: 'Fira Sans'; src: url(fonts/FiraSans-Regular.woff) format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Fira Sans'; src: url(fonts/FiraSans-Medium.woff) format("woff"); font-weight: 500; font-display: swap; }
+
+:root {
+  --ink: #000;
+  --ink-soft: #4a4d50;
+  --paper: #fff;
+  --stone: #eef0f1;
+  --line: #cfd3d6;
+  --ice: #f3fdff;    /* light blue panels */
+  --on-ink: #f3fdff; /* text on top of --ink */
+  --display: 'Cardo', Georgia, serif;
+  --text: 'Fira Sans', 'Segoe UI', Arial, sans-serif;
+  --bar: 76px;
+  --side: max(24px, calc((100vw - 1240px) / 2));
+}
+
+/* Dark mode: same layout, colors swapped */
+.dark {
+  color-scheme: dark;
+  --ink: #f3fdff;
+  --ink-soft: #aebcc1;
+  --paper: #0f1416;
+  --stone: #182023;
+  --line: #36444a;
+  --ice: #15292f;
+  --on-ink: #0f1416;
+}
+.dark .mark img, .dark .hero-logo img { filter: invert(1); }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--bar); }
+body { font-family: var(--text); font-size: 18px; line-height: 1.6; color: var(--ink); background: var(--paper); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.2em; }
+p, li { text-wrap: pretty; }
+.nowrap { white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: normal; line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(44px, 5.4vw, 76px); }
+h2 { font-size: clamp(36px, 4vw, 54px); }
+h3 { font-size: 30px; }
+
+/* Main headers, the line of text under them, and the quote section are centered */
+h2, .page-head h1, .intro, .quote { text-align: center; }
+
+/* The line under a main header */
+.section > h2::after, .quote > h2::after { content: ''; display: block; margin-top: 44px; border-top: 2px solid var(--ink); }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  padding: 16px 28px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  transition: background-color 0.15s, color 0.15s;
+}
+.btn-quote { color: var(--on-ink); background: var(--ink); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-height: var(--bar);
+  padding: 10px var(--side);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.mark img { width: 49px; height: 48px; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-left: auto; }
+.nav a { font-size: 17px; text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+.nav a[aria-current] { border-color: var(--ink); }
+.theme { display: none; flex: none; width: 44px; height: 44px; place-items: center; color: inherit; background: none; border: 2px solid var(--ink); cursor: pointer; }
+.js .theme { display: grid; }
+.theme svg { width: 22px; height: 22px; }
+.theme .sun, .dark .theme .moon { display: none; }
+.dark .theme .sun { display: block; }
+.header > .theme { margin-right: -18px; }
+.header .btn { font-size: 17px; padding: 12px 20px; }
+
+/* Welcome: logo on the left, text on the right */
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: min(720px, calc(100vh - var(--bar))); }
+.hero-logo { display: grid; place-items: center; padding: 40px; background: var(--ice); border-right: 1px solid var(--line); }
+.hero-logo img { width: min(100%, 480px); }
+.hero-text { align-self: center; padding: 64px var(--side) 64px clamp(28px, 6vw, 88px); }
+.hero-text p { max-width: 34em; margin-top: 22px; font-size: 20px; }
+.hero-text .btn-row { margin-top: 36px; }
+
+/* Scramble: the real word holds the space while shuffled letters sit on top of it */
+.word { position: relative; display: inline-block; white-space: nowrap; }
+.word b { font-weight: inherit; visibility: hidden; }
+.word i { position: absolute; inset: 0; display: flex; justify-content: center; font-style: normal; }
+.screen-reader { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Scroll fade: home.js adds these classes */
+.fade { opacity: 0; transition: opacity 0.8s ease; }
+.fade.seen { opacity: 1; }
+
+/* Sections */
+.section { padding: clamp(64px, 8vw, 104px) var(--side); }
+.stone { background: var(--stone); }
+.intro { margin-top: 32px; }
+.intro + div { margin-top: 32px; }
+.page-head .intro { margin-top: 16px; }
+
+/* My Work: each website sits in a small browser window with a visit bar under it */
+.work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.site { display: flex; flex-direction: column; text-decoration: none; background: var(--paper); border: 2px solid var(--ink); }
+.window { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: var(--ice); border-bottom: 2px solid var(--ink); }
+.window i { width: 10px; height: 10px; border: 2px solid var(--ink); border-radius: 50%; }
+.shot { overflow: hidden; }
+.shot img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; transition: transform 0.3s ease; }
+.site-text { flex: 1; padding: 20px 20px 22px; border-top: 2px solid var(--ink); }
+.site-text h3 { font-size: 27px; }
+.site-text p { margin-top: 6px; font-size: 17px; color: var(--ink-soft); }
+.visit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 20px;
+  font-weight: 500;
+  color: var(--on-ink);
+  background: var(--ink);
+  transition: background-color 0.15s, color 0.15s;
+}
+.visit span { text-decoration: underline; text-underline-offset: 0.25em; }
+.visit svg { flex: none; width: 20px; height: 20px; }
+
+/* Other Projects */
+.project { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 56px; align-items: center; padding: 36px 0; border-bottom: 1px solid var(--line); }
+.project:last-child { border-bottom: 0; padding-bottom: 0; }
+.project p { max-width: 36em; margin-top: 12px; }
+.project .btn { margin-top: 24px; }
+.project ul { margin: 14px 0 0 1.2em; }
+.project a.shot, .disc { display: block; border: 2px solid var(--ink); }
+.disc { display: grid; place-items: center; aspect-ratio: 8 / 5; background: var(--ice); }
+.disc svg { height: 78%; aspect-ratio: 1; }
+
+/* Services */
+.service { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 16px 56px; padding: 40px 0; border-bottom: 1px solid var(--line); }
+.service:last-child { border-bottom: 0; padding-bottom: 0; }
+.service p { max-width: 38em; }
+.service p + p { margin-top: 16px; }
+.service .btn-row { margin-top: 26px; }
+
+/* Quote and footer */
+.quote { background: var(--paper); padding: clamp(64px, 8vw, 104px) var(--side); }
+.quote p { margin-top: 36px; font-size: 20px; }
+.quote .btn-row { align-items: center; justify-content: center; gap: 18px 28px; margin-top: 30px; }
+.quote .btn { font-size: 20px; padding: 20px 36px; }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 24px var(--side); font-size: 16px; color: #fff; background: #000; }
+.footer :focus-visible { outline-color: #f3fdff; }
+
+/* Pictures page */
+.page-head { padding: clamp(48px, 6vw, 80px) var(--side) clamp(40px, 5vw, 64px); background: var(--ice); border-bottom: 1px solid var(--line); }
+.gallery { columns: 3; column-gap: 20px; }
+.photo { display: block; break-inside: avoid; margin-bottom: 20px; overflow: hidden; cursor: zoom-in; }
+.photo img { width: 100%; transition: transform 0.3s ease; background: var(--line); }
+.edits { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+.edits figcaption { margin-top: 10px; }
+.edits .photo { margin: 0; }
+.edits img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+.viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; color: #fff; background: #000; }
+.viewer::backdrop { background: #000; }
+.viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.viewer img { width: 100%; height: 100%; object-fit: contain; }
+.viewer div { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 14px; }
+.viewer p { min-width: 5em; text-align: center; font-variant-numeric: tabular-nums; }
+.viewer button { font: 500 17px var(--text); color: #fff; background: none; border: 2px solid #fff; padding: 10px 18px; cursor: pointer; }
+.viewer button:hover { color: #000; background: #f3fdff; border-color: #f3fdff; }
+.viewer :focus-visible { outline-color: #f3fdff; }
+
+@media (hover: hover) {
+  .nav a:hover { border-color: var(--ink); }
+  .btn:hover { background: var(--ink); color: var(--on-ink); }
+  .btn-quote:hover { background: var(--ice); color: var(--ink); }
+  .site:hover .shot img, a.shot:hover img, .photo:hover img { transform: scale(1.03); }
+  .site:hover .visit { color: var(--ink); background: var(--ice); box-shadow: 0 -2px 0 var(--ink); }
+}
+
+@media (max-width: 1080px) {
+  html { --bar: 120px; }
+  .header { flex-wrap: wrap; gap: 8px 24px; }
+  .header > .theme { margin: 0 -10px 0 auto; }
+  .nav { order: 3; width: 100%; margin: 0; gap: 2px 24px; }
+  .work { gap: 18px; }
+}
+
+@media (max-width: 760px) {
+  html { --bar: 0px; }
+  body { font-size: 17px; }
+  .header { position: static; }
+  .hero, .project, .service, .work, .edits { grid-template-columns: minmax(0, 1fr); }
+  .hero { min-height: 0; }
+  .hero-logo { padding: 28px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .hero-logo img { width: 220px; }
+  .hero-text { padding: 40px 24px 52px; }
+  .hero-text p, .quote p { font-size: 18px; }
+  .hero-text .btn { flex: 1 1 auto; text-align: center; }
+  .gallery { columns: 2; column-gap: 12px; }
+  .photo { margin-bottom: 12px; }
+  .viewer button { padding: 10px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

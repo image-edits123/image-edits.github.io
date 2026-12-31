@@ -3,120 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Professional Web Development &amp; AI Services</title>
-    <link rel="icon" href="icon.png">
-    <link href="style.css?v=11" rel="stylesheet">
-    <script src="script.js?v=10"></script>
+    <title>Image-Edits.com</title>
+    <meta name="description" content="Freelance web development, graphic design, and realistic AI image generation. Email Adam for a quote.">
+    <link rel="icon" type="image/png" href="logo-mark.png">
+    <script>
+        // Runs first so the page never flashes the wrong colors
+        document.documentElement.classList.add('js');
+        try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch {}
+    </script>
+    <link href="home.css?v=4" rel="stylesheet">
 </head>
-<body class="theme-asb">
+<body>
 
-    <!-- Header -->
     <header class="header">
-        <div class="inner">
-            <a href="index.html" class="brand">Adam Smart Biz</a>
-            <nav class="nav" aria-label="Main">
-                <a href="#home">Home</a>
-                <a href="#aboutme">About Me</a>
-                <a href="#myservices">My Services</a>
-                <a href="imageedits.html" class="highlight">Image Edits AI</a>
-                <a href="#contact">Contact</a>
-            </nav>
-        </div>
+        <a href="index.html" class="mark"><img src="imageeditslogoblack.png" width="183" height="180" alt="Home page"></a>
+        <nav class="nav" aria-label="Main">
+            <a href="#home">Home</a>
+            <a href="#aboutme">About Me</a>
+            <a href="#mywork">My Work</a>
+            <a href="#otherprojects">Other Projects</a>
+            <a href="#myservices">My Services</a>
+            <a href="pictures.html">Pictures</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <button type="button" class="theme" aria-label="Dark mode" aria-pressed="false" title="Turn dark mode on or off">
+            <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        </button>
+        <a href="mailto:adam@image-edits.com?subject=Quote%20request" class="btn btn-quote">Get A Quote</a>
     </header>
 
     <main>
         <!-- Welcome and About Me -->
         <section id="home" class="hero">
-            <h1 class="welcome" data-flicker>Welcome<span class="not-on-phones"> to my website!</span></h1>
-            <div class="inner">
-                <div>
-                    <div id="aboutme" class="hero-intro">
-                        <p data-flicker>Hi! My name is Adam, and I am a recent Florida State University graduate with a BS in Marketing. I am a freelancer that specializes in web development, graphic design, and extremely realistic AI image generation.</p>
-                        <p data-flicker>Aside from that, a hobby I am passionate about is aggregating rare pop music videos from around the world to create DVD-videos. Stay tuned, as a video-art gallery section is soon to be added, as well as an in-depth guide complete with all of the software, techniques, and scripts I use to author DVD-videos.</p>
-                    </div>
-                    <div class="btn-row">
-                        <a href="mailto:adam@image-edits.com?subject=I%20Would%20Like%20A%20Website!" class="btn">Get A Quote</a>
-                        <a href="#myservices" class="btn btn-outline">My Services</a>
-                    </div>
+            <div class="hero-logo"><img src="imageeditslogoblack.png" width="800" height="800" alt="Image-Edits.com logo"></div>
+            <div id="aboutme" class="hero-text">
+                <h1 data-scramble>Welcome to my website!</h1>
+                <p data-scramble>Hi! My name is Adam, and I am a recent Florida State University graduate with a Bachelor of Science in Marketing. I am a freelancer that specializes in web development, graphic design, and AI image generation.</p>
+                <div class="btn-row">
+                    <a href="mailto:adam@image-edits.com?subject=Quote%20request" class="btn btn-quote">Get A Quote</a>
+                    <a href="#mywork" class="btn">See my work</a>
                 </div>
             </div>
         </section>
 
+        <!-- My Work -->
+        <section id="mywork" class="section stone">
+            <h2>My Work</h2>
+            <p class="intro">Websites I designed and coded. Click any of them to visit the site.</p>
+            <div class="work">
+                <a href="https://fischeragency.org" target="_blank" rel="noopener noreferrer" class="site">
+                    <div class="window" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="shot"><img src="work-fischeragency.jpg" width="1200" height="750" alt="Top of the Fischer Agency website"></div>
+                    <div class="site-text">
+                        <h3>Fischer Agency</h3>
+                        <p>Website for David Fischer, an insurance agent based in Columbia, Maryland.</p>
+                    </div>
+                    <div class="visit"><span>Visit fischeragency.org</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4H3v13h13v-5M11 3h6v6M17 3l-8 8"/></svg></div>
+                </a>
+                <a href="https://thehipafrica.org" target="_blank" rel="noopener noreferrer" class="site">
+                    <div class="window" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="shot"><img src="work-hipafrica.jpg" width="1200" height="750" alt="Top of the HIP Africa School website"></div>
+                    <div class="site-text">
+                        <h3>HIP Africa School</h3>
+                        <p>Website averaging 45,000 views monthly to fund donations for Holistic Integrity Purpose, a community school near Kimilili, Kenya. </p>
+                    </div>
+                    <div class="visit"><span>Visit thehipafrica.org</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4H3v13h13v-5M11 3h6v6M17 3l-8 8"/></svg></div>
+                </a>
+                <a href="imageedits.html" class="site">
+                    <div class="window" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="shot"><img src="work-imageedits.jpg" width="1200" height="750" alt="Top of the Image Edits AI page"></div>
+                    <div class="site-text">
+                        <h3>Image Edits AI</h3>
+                        <p>Page for my image editing and AI image generation service.</p>
+                    </div>
+                    <div class="visit"><span>Visit Image Edits AI</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Other Projects -->
+        <section id="otherprojects" class="section">
+            <h2>Other Projects</h2>
+            <div class="projects">
+                <article class="project">
+                    <a href="theyeahbabys/index.html" target="_blank" rel="noopener noreferrer" class="shot" tabindex="-1" aria-hidden="true"><img src="work-theyeahbabys.jpg" width="1200" height="750" alt="" loading="lazy"></a>
+                    <div>
+                        <h3>The Yeah Babys</h3>
+                        <p>A vibrant website I made Tallahassee's most exciting jam band which includes their music, videos, pictures, and a special dictionary.</p>
+                        <a href="theyeahbabys/index.html" target="_blank" rel="noopener noreferrer" class="btn">Visit The Yeah Babys</a>
+                    </div>
+                </article>
+                <article class="project">
+                    <div class="disc" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#000"><circle cx="50" cy="50" r="48" fill="#fff" stroke-width="2"/><path d="M50 50 20 12.5A48 48 0 0 1 42 2.7ZM50 50 80 87.5A48 48 0 0 1 58 97.3Z" fill="#000" stroke="none"/><circle cx="50" cy="50" r="19" fill="#fff" stroke-width="2"/><circle cx="50" cy="50" r="8" fill="#f3fdff" stroke-width="2"/></svg></div>
+                    <div>
+                        <h3>Rare music videos on DVD</h3>
+                        <p>I collect rare pop music videos from around the world and author them into DVD-videos. Two additions are coming to this website:</p>
+                        <ul>
+                            <li>A video-art gallery</li>
+                            <li>An in-depth guide with all of the software, techniques, and scripts I use to author DVD-videos</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
         <!-- My Services -->
-        <section id="myservices" class="section">
-            <div class="inner">
-                <div class="section-head">
-                    <h2>My Services</h2>
+        <section id="myservices" class="section stone">
+            <h2>My Services</h2>
+            <div class="services">
+            <article class="service">
+                <h3>Web Design</h3>
+                <div>
+                    <p>I build websites from scratch at an affordable price. I charge low rates, work flexibly, and stay in touch until you are completely satisfied with your website before it is published.</p>
+                    <p>Website builders such as Linktree, Wix, Squarespace, and GoDaddy charge recurring fees. I charge one fee up front, as long as there are no changes after the site is published. After that, your only bill is the yearly domain registration, typically <span class="nowrap">$5–$15</span>.</p>
+                    <div class="btn-row"><a href="mailto:adam@image-edits.com?subject=Quote%20request" class="btn btn-quote">Get A Quote</a></div>
                 </div>
-
-                <div class="services">
-                    <!-- Web Design -->
-                    <article class="card">
-                        <div class="card-title">
-                            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
-                            <h3>Web Design</h3>
-                        </div>
-                        <p>Hire me to build an AMAZING website from scratch for an affordable price! I charge low rates and work flexibly! I always communicate with my clients until they are completely satisfied with their websites before publishing! Feel free to let me help you save time creating an amazing website without the headaches!</p>
-                        <div class="cta">
-                            <p>Contact me to get a quote&nbsp;today!</p>
-                            <a href="mailto:adam@image-edits.com?subject=I%20Would%20Like%20A%20Website!" class="btn">Get A Quote</a>
-                        </div>
-                        <p>Over the years, I have coded and designed the graphics for a multitude of websites! From fun and whimsical music sites, to expertly polished and professional business sites! Click the buttons below for examples of my work:</p>
-                        <div class="portfolio">
-                            <a href="https://thehipafrica.org" target="_blank" rel="noopener noreferrer">
-                                <img src="hip1.png" onmouseover="this.src='hip2.png';" onmouseout="this.src='hip1.png';" width="780" height="220" alt="The Hip Africa">
-                            </a>
-                            <a href="https://fischeragency.org" target="_blank" rel="noopener noreferrer">
-                                <img src="fischer1.png" onmouseover="this.src='fischer2.png';" onmouseout="this.src='fischer1.png';" width="780" height="220" alt="Fischer Agency">
-                            </a>
-                            <a href="imageedits.html" target="_blank" rel="noopener noreferrer">
-                                <img src="imageedits1.png" onmouseover="this.src='imageedits2.png';" onmouseout="this.src='imageedits1.png';" width="780" height="220" alt="Image Edits">
-                            </a>
-                            <a href="theyeahbabys/index.html" target="_blank" rel="noopener noreferrer">
-                                <img src="theyeahbabys1.png" onmouseover="this.src='theyeahbabys2.png';" onmouseout="this.src='theyeahbabys1.png';" width="780" height="220" alt="The Yeah Babys">
-                            </a>
-                        </div>
-                        <p>Web builder services are a big drain on money! Linktree, Wix, SquareSpace, GoDaddy, etc. charge big recurring monthly fees, whereas I only charge one fee up front (given there are no desired changes after the site is published) along with the annual bill for the domain registration (typically ranging from $5-$15). My web building business is geared towards anybody that wants a highly personalized website while being able to save money over the long term.</p>
-                    </article>
-
-                    <div class="services-side">
-                        <!-- AI Image Generation -->
-                        <article class="card">
-                            <div class="card-title">
-                                <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path></svg></span>
-                                <h3>AI Image Generation</h3>
-                            </div>
-                            <p>In the social media age, there is nothing more important than a captivating image. Algorithms promote pictures that are striking and pleasing to the eye. With my skills in AI image generation, I have been able to help many clients look good for social media, promote their clothing brands without the need for hiring models, improve their dating app profiles, etc.</p>
-                            <p>Unlike other AI services like ChatGPT, Grok, Claude, etc., my AI image generation service is trained on LLMs (large language models) tailored to generate the most realistic pictures of people in 4k quality. This means that the pictures generated look like they were taken by real professional photographers with the highest-grade cameras!</p>
-                            <p>Click the link below to learn more about my AI image generation company (Image Edits), to view free samples of our work, and to look at pricing.</p>
-                            <a href="imageedits.html" class="btn btn-other">Learn More</a>
-                        </article>
-
-                        <!-- Other Services -->
-                        <article class="card">
-                            <div class="card-title">
-                                <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></span>
-                                <h3>Other Services</h3>
-                            </div>
-                            <p>Feel free to contact and/or request any other services you may desire! Other services I provide include, but are not limited to, creating business cards, creating graphics for posters, creating company logos, etc.</p>
-                        </article>
+            </article>
+            <article class="service">
+                <h3>AI Image Generation</h3>
+                <div>
+                    <p>I have helped clients look good on social media, promote their clothing brands without hiring models, and improve their dating app profiles.</p>
+                    <p>My service uses models tailored to generate highly realistic pictures of people in 4K quality, so the results look like they were taken by a professional photographer.</p>
+                    <div class="btn-row">
+                        <a href="imageedits.html" class="btn btn-quote">Learn More</a>
+                        <a href="imageedits.html#ratesandpayment" class="btn">See pricing</a>
                     </div>
                 </div>
+            </article>
+            <article class="service">
+                <h3>Other Services</h3>
+                <div>
+                    <p>I also create business cards, poster graphics, company logos, and more. If you need something that is not listed here, just ask.</p>
+                </div>
+            </article>
             </div>
         </section>
     </main>
 
     <!-- Contact -->
-    <footer id="contact" class="contact">
-        <div class="inner">
-            <h2>Contact</h2>
-            <div class="btn-row">
-                <a href="mailto:adam@image-edits.com" class="btn btn-light">Email</a>
-                <a href="https://www.linkedin.com/in/adamgrisch/" target="_blank" rel="noopener noreferrer" class="btn btn-light">LinkedIn</a>
-            </div>
-            <p class="copyright">© 2026 Image-Edits. All rights reserved.</p>
+    <section id="contact" class="quote">
+        <h2>Get A Quote</h2>
+        <div class="btn-row">
+            <a href="mailto:adam@image-edits.com?subject=Quote%20request" class="btn btn-quote">Email me for a quote</a>
+            <a href="mailto:adam@image-edits.com">adam@image-edits.com</a>
+            <a href="https://www.linkedin.com/in/adamgrisch/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 Image-Edits. All rights reserved.</p>
+        <a href="pictures.html">Pictures</a>
     </footer>
 
+    <script src="home.js?v=3"></script>
 </body>
 </html>

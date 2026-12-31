@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pictures | Image-Edits</title>
+    <meta name="description" content="AI-generated pictures and photo edits by Adam.">
+    <link rel="icon" type="image/png" href="imageeditslogoblack.png">
+    <script>
+        // Runs first so the page never flashes the wrong colors
+        document.documentElement.classList.add('js');
+        try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch {}
+    </script>
+    <link href="home.css?v=4" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="mark"><img src="logo-mark.png" width="183" height="180" alt="Home page"></a>
+        <nav class="nav" aria-label="Main">
+            <a href="index.html#home">Home</a>
+            <a href="index.html#aboutme">About Me</a>
+            <a href="index.html#mywork">My Work</a>
+            <a href="index.html#otherprojects">Other Projects</a>
+            <a href="index.html#myservices">My Services</a>
+            <a href="pictures.html" aria-current="page">Pictures</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <button type="button" class="theme" aria-label="Dark mode" aria-pressed="false" title="Turn dark mode on or off">
+            <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        </button>
+        <a href="mailto:adam@image-edits.com?subject=Quote%20request" class="btn btn-quote">Get A Quote</a>
+    </header>
+
+    <main>
+        <div class="page-head">
+            <h1>Pictures</h1>
+            <p class="intro">Click any picture to see it full screen.</p>
+        </div>
+
+        <section class="section">
+            <h2>AI-generated pictures</h2>
+            <p class="intro">These pictures are entirely generated. The people in them are not real.</p>
+            <div class="gallery">
+                <a href="sample1.jpg" class="photo"><img src="sample1.jpg" width="1536" height="2048" alt="Man in glasses on a boat at sunset" loading="lazy"></a>
+                <a href="sample5.jpg" class="photo"><img src="sample5.jpg" width="1152" height="1536" alt="Woman on a boat at sunset" loading="lazy"></a>
+                <a href="sample8.jpg" class="photo"><img src="sample8.jpg" width="720" height="720" alt="Headshot of a smiling woman" loading="lazy"></a>
+                <a href="sample3.jpg" class="photo"><img src="sample3.jpg" width="1536" height="2048" alt="Man in a plaid shirt sitting by a mountain lake" loading="lazy"></a>
+                <a href="sample6.jpg" class="photo"><img src="sample6.jpg" width="1152" height="1536" alt="Woman leaning on a boat railing in the evening" loading="lazy"></a>
+                <a href="sample9.jpg" class="photo"><img src="sample9.jpg" width="720" height="720" alt="Headshot of a man in a suit" loading="lazy"></a>
+                <a href="sample2.jpg" class="photo"><img src="sample2.jpg" width="1536" height="2048" alt="Man in sunglasses leaning on a boat railing" loading="lazy"></a>
+                <a href="sample7.jpg" class="photo"><img src="sample7.jpg" width="2048" height="1135" alt="Three friends posing together at night" loading="lazy"></a>
+                <a href="sample4.jpg" class="photo"><img src="sample4.jpg" width="1536" height="2048" alt="Man in swim shorts in front of banana plants" loading="lazy"></a>
+                <a href="sample10.jpg" class="photo"><img src="sample10.jpg" width="720" height="720" alt="Headshot of a man in a suit and patterned tie" loading="lazy"></a>
+            </div>
+        </section>
+
+        <section class="section stone">
+            <h2>Photo edits</h2>
+            <p class="intro">One starting picture and three edits.</p>
+            <div class="edits">
+                <figure>
+                    <a href="sample11.jpg" class="photo"><img src="sample11.jpg" width="2048" height="1536" alt="Man on a crowded beach at night" loading="lazy"></a>
+                    <figcaption>Before</figcaption>
+                </figure>
+                <figure>
+                    <a href="sample12.jpg" class="photo"><img src="sample12.jpg" width="1184" height="880" alt="The same beach with the crowd removed" loading="lazy"></a>
+                    <figcaption>Crowd removed</figcaption>
+                </figure>
+                <figure>
+                    <a href="sample13.jpg" class="photo"><img src="sample13.jpg" width="2368" height="1760" alt="The same beach with people added beside the man" loading="lazy"></a>
+                    <figcaption>People added</figcaption>
+                </figure>
+                <figure>
+                    <a href="sample14.jpg" class="photo"><img src="sample14.jpg" width="2368" height="1760" alt="Man on a city street at night" loading="lazy"></a>
+                    <figcaption>New setting and outfit</figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="viewer" aria-label="Full-screen picture">
+        <img src="data:," alt="">
+        <div>
+            <button type="button" class="prev">Previous</button>
+            <p aria-live="polite"></p>
+            <button type="button" class="next">Next</button>
+            <button type="button" class="close">Close</button>
+        </div>
+    </dialog>
+
+    <!-- Contact -->
+    <section id="contact" class="quote">
+        <h2>Get A Quote</h2>
+        <p>Tell me what you need and when you need it. I will email you back with a quote.</p>
+        <div class="btn-row">
+            <a href="mailto:adam@image-edits.com?subject=Quote%20request" class="btn btn-quote">Email me for a quote</a>
+            <a href="mailto:adam@image-edits.com">adam@image-edits.com</a>
+            <a href="https://www.linkedin.com/in/adamgrisch/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 Image-Edits. All rights reserved.</p>
+        <a href="pictures.html">Pictures</a>
+    </footer>
+
+    <script src="home.js?v=3"></script>
+    <script src="pictures.js?v=1"></script>
+</body>
+</html>
