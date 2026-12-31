@@ -165,9 +165,13 @@ h3::after { width: 60px; height: 3px; margin-top: 7px; }
 
 /* Top section: logo on the left, introduction on the right */
 .hero { background: var(--city) center bottom / max(100%, 1300px) auto no-repeat, var(--sky); }
-.welcome { padding: 24px var(--gap) 0; }
-.tagline { width: fit-content; margin: 12px auto 0; padding: 12px 24px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.92); }
-.tagline h1 { max-width: 12em; font-size: clamp(25px, 3vw, 34px); text-wrap: balance; }
+.welcome { padding: 24px var(--gap) 0; font-weight: bold; text-transform: uppercase; }
+.welcome::after { display: none; }
+/* The home page introduction is one centered column */
+.theme-asb .hero .inner { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
+.tagline { width: fit-content; margin: 12px auto 0; padding: 12px 24px; border-radius: 14px; background: rgba(255, 255, 255, 0.6); }
+.tagline h1 { max-width: 12em; font-size: clamp(25px, 3vw, 34px); text-wrap: balance; padding-bottom: 0; }
+.tagline h1::after { display: none; }
 .hero .inner {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -182,6 +186,7 @@ h3::after { width: 60px; height: 3px; margin-top: 7px; }
 .hero h2 { font-size: 29px; margin-top: 18px; }
 .hero p { margin-top: 12px; text-wrap: balance; }
 .hero .btn-row { margin-top: 26px; justify-content: center; }
+
 
 @keyframes logoFloat {
   0%, 100% { transform: translateY(0); }
@@ -236,9 +241,9 @@ h3::after { width: 60px; height: 3px; margin-top: 7px; }
 .icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--main); color: #fff; transition: transform var(--quick); }
 .icon svg { width: 27px; height: 27px; }
 .cta { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; margin-top: 18px; padding: 16px 20px; border-radius: 12px; background: var(--tint); }
-.cta p { margin: 0; font-style: italic; }
+.cta p { margin: 0; font-style: italic; text-wrap: balance; }
 .portfolio { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; justify-items: center; }
-.portfolio img { width: 100%; max-width: 227px; transition: transform var(--quick); }
+.portfolio img { width: 100%; max-width: 227px; }
 .services-side .card > .btn { display: block; width: fit-content; margin: 18px auto 0; }
 
 /* Samples: three across, with the group photo two columns wide.
@@ -308,9 +313,13 @@ h3::after { width: 60px; height: 3px; margin-top: 7px; }
 
   .photo:hover img, .poses a:hover img { transform: scale(1.07); }
   .photo:hover span { transform: none; }
-  .portfolio a:hover img { transform: scale(1.07); }
   .hero-logo:hover { scale: 1.04; }
 }
+
+/* Flicker: script.js shuffles the letters. Each word keeps its own width, so lines don't jump */
+.js [data-flicker]:not(.started) { opacity: 0; }
+.flicker-word { display: inline-block; white-space: nowrap; text-align: center; }
+.screen-reader { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Scroll: script.js adds these classes */
 .js .reveal { opacity: 0; }
@@ -334,6 +343,8 @@ h3::after { width: 60px; height: 3px; margin-top: 7px; }
   .theme-ie .hero-logo { width: min(33 * var(--u), 62vh); }
   .hero h1 { font-size: calc(5.4 * var(--u)); }
   .welcome { padding-top: 10px; }
+  .theme-asb .hero .inner { max-width: calc(66 * var(--u)); }
+  .theme-asb .hero p { font-size: max(19px, 2 * var(--u)); }
   .hero h2 { font-size: calc(3.8 * var(--u)); margin-top: 0; }
   .hero p { font-size: max(18px, 1.75 * var(--u)); }
   .hero .btn { font-size: max(20px, 1.5 * var(--u)); padding: 0.55em 1.4em; }
@@ -387,9 +398,12 @@ h3::after { width: 60px; height: 3px; margin-top: 7px; }
   .portfolio img { max-width: 260px; position: relative; left: 12px; }
   .hero .inner { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 20px; padding-bottom: 36px; }
   .hero-logo { max-width: 230px; }
+  .not-on-phones { display: none; }
   .hero .btn { flex: 1 1 auto; }
   .services { grid-template-columns: minmax(0, 1fr); }
   .card { padding: 22px 18px; }
+  /* Icon above the title, so a title that wraps onto two lines stays centered */
+  .card-title { flex-direction: column; gap: 10px; text-align: center; }
   .gallery { gap: 10px; max-width: 300px; }
   .gallery .photo { grid-column: span 3; }
   .gallery .photo.wide { grid-column: span 6; }
