@@ -11,7 +11,7 @@
         document.documentElement.classList.add('js');
         try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch {}
     </script>
-    <link href="home.css?v=5" rel="stylesheet">
+    <link href="home.css?v=6" rel="stylesheet">
 </head>
 <body>
 
@@ -109,6 +109,30 @@
             </div>
         </section>
 
+        <!-- Video Gallery -->
+        <section id="videogallery" class="section">
+            <h2>Video Gallery</h2>
+            <p class="intro">Covers I designed for my DVD and CD collection using Paint.NET (software similar to GIMP/Photoshop). Click any of them to see it full screen.</p>
+            <div class="covers">
+                <a href="video-gallery/01-daisies.jpg" class="photo"><img src="video-gallery/01-daisies-small.jpg" width="720" height="458" alt="Daisies (1966) DVD cover" loading="lazy"></a>
+                <a href="video-gallery/02-buzzcocks.jpg" class="photo"><img src="video-gallery/02-buzzcocks-small.jpg" width="720" height="490" alt="Buzzcocks, Everybody's Happy Nowadays 1976–80 DVD cover" loading="lazy"></a>
+                <a href="video-gallery/03-kate1.jpg" class="photo"><img src="video-gallery/03-kate1-small.jpg" width="720" height="480" alt="Kate Bush, The Single File DVD cover" loading="lazy"></a>
+                <a href="video-gallery/04-kate2.jpg" class="photo"><img src="video-gallery/04-kate2-small.jpg" width="720" height="480" alt="Kate Bush, The Complete Files DVD cover" loading="lazy"></a>
+                <a href="video-gallery/05-kate3.jpg" class="photo"><img src="video-gallery/05-kate3-small.jpg" width="720" height="479" alt="Kate Bush, KaTemas 1995 DVD cover" loading="lazy"></a>
+                <a href="video-gallery/06-kate4.jpg" class="photo"><img src="video-gallery/06-kate4-small.jpg" width="720" height="478" alt="Kate Bush, Eat the Video, disc 1 of 2 DVD cover" loading="lazy"></a>
+                <a href="video-gallery/07-slits1.jpg" class="photo"><img src="video-gallery/07-slits1-small.jpg" width="720" height="361" alt="The Slits, Dingwalls, London 1977 booklet cover" loading="lazy"></a>
+                <a href="video-gallery/08-slits2.jpg" class="photo"><img src="video-gallery/08-slits2-small.jpg" width="720" height="563" alt="The Slits, Dingwalls, London 1977 back cover with track list" loading="lazy"></a>
+                <a href="video-gallery/09-jam1.jpg" class="photo"><img src="video-gallery/09-jam1-small.jpg" width="720" height="490" alt="The Jam, Top of the Pops appearances 1977–82 DVD cover" loading="lazy"></a>
+                <a href="video-gallery/10-martha1.jpg" class="photo"><img src="video-gallery/10-martha1-small.jpg" width="720" height="360" alt="Martha and the Muffins, Duffy's, Minneapolis 1980 booklet cover" loading="lazy"></a>
+                <a href="video-gallery/11-martha2.jpg" class="photo"><img src="video-gallery/11-martha2-small.jpg" width="439" height="720" alt="Martha and the Muffins, Duffy's, Minneapolis 1980 tray and back cover with track list" loading="lazy"></a>
+                <a href="video-gallery/12-cheaptrick.jpg" class="photo"><img src="video-gallery/12-cheaptrick-small.jpg" width="720" height="480" alt="Cheap Trick, The Way of the World 1977–79 DVD cover" loading="lazy"></a>
+                <a href="video-gallery/13-eddie.jpg" class="photo"><img src="video-gallery/13-eddie-small.jpg" width="720" height="480" alt="Eddie and the Hot Rods, Life on the Line DVD cover" loading="lazy"></a>
+                <a href="video-gallery/14-adverts.jpg" class="photo"><img src="video-gallery/14-adverts-small.jpg" width="720" height="480" alt="The Adverts, The Great British Mistake DVD cover" loading="lazy"></a>
+                <a href="video-gallery/15-skids1.jpg" class="photo"><img src="video-gallery/15-skids1-small.jpg" width="720" height="474" alt="The Skids, Into the Valley 1978–81 DVD cover" loading="lazy"></a>
+                <a href="video-gallery/16-skids2.jpg" class="photo"><img src="video-gallery/16-skids2-small.jpg" width="720" height="474" alt="The Skids, Live 1978–81 DVD cover" loading="lazy"></a>
+            </div>
+        </section>
+
         <!-- My Services -->
         <section id="myservices" class="section stone">
             <h2>My Services</h2>
@@ -142,6 +166,17 @@
         </section>
     </main>
 
+    <!-- Full-screen view for the Video Gallery -->
+    <dialog class="viewer" aria-label="Full-screen picture">
+        <img src="data:," alt="">
+        <div>
+            <button type="button" class="prev">Previous</button>
+            <p aria-live="polite"></p>
+            <button type="button" class="next">Next</button>
+            <button type="button" class="close">Close</button>
+        </div>
+    </dialog>
+
     <!-- Contact -->
     <section id="contact" class="quote">
         <h2>Get A Quote</h2>
@@ -158,5 +193,6 @@
     </footer>
 
     <script src="home.js?v=3"></script>
+    <script src="pictures.js?v=1"></script>
 </body>
 </html>

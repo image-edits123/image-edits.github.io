@@ -150,6 +150,12 @@ h2, .page-head h1, .intro, .quote { text-align: center; }
 .disc { display: grid; place-items: center; aspect-ratio: 8 / 5; background: var(--ice); }
 .disc svg { height: 78%; aspect-ratio: 1; }
 
+/* Video Gallery: same-size frames, in order from left to right */
+#videogallery { padding-top: 0; }
+.covers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.covers .photo { margin: 0; border: 2px solid var(--ink); }
+.covers .photo img { height: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: var(--ice); }
+
 /* Services */
 .service { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 16px 56px; padding: 40px 0; border-bottom: 1px solid var(--line); }
 .service:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -212,6 +218,7 @@ h2, .page-head h1, .intro, .quote { text-align: center; }
   .hero-text { padding: 40px 24px 52px; }
   .hero-text p, .quote p { font-size: 18px; }
   .hero-text .btn { flex: 1 1 auto; text-align: center; }
+  .covers { grid-template-columns: 1fr 1fr; gap: 12px; }
   .gallery { columns: 2; column-gap: 12px; }
   .photo { margin-bottom: 12px; }
   .viewer button { padding: 10px 14px; }
